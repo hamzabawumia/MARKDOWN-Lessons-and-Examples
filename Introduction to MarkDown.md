@@ -1,24 +1,23 @@
-# MkDocs Basics (Developer-Friendly Guide)
+MkDocs Basics (Developer-Friendly Guide)
 
-## 1. What MkDocs Is (Mental Model)
+1. What MkDocs Is (Mental Model)
 
-**MkDocs** is a static site generator for Markdown.
+MkDocs = static site generator for Markdown
 
 Think of it as:
 
-- Django templates — but already done for you
-- `README.md` — but at scale
-- Sphinx — but much simpler
+Django templates → but already done for you
+
+README.md → but at scale
+
+Sphinx → but much simpler
 
 You write Markdown → MkDocs builds a static documentation site.
 
----
-
-## 2. Installation
+2. Installation
 
 Create a virtual environment (recommended):
 
-```bash
 python -m venv venv
 source venv/bin/activate
 
@@ -37,7 +36,6 @@ Check installation:
 
 mkdocs --version
 
-
 3. Create a New MkDocs Project
 mkdocs new my-docs
 cd my-docs
@@ -53,13 +51,13 @@ my-docs/
 4. Key Files Explained
 4.1 mkdocs.yml (Project Config)
 
-This is similar to:
+This is like:
 
-settings.py in Django
+settings.py (Django)
 
-hooks.py in Frappe
+hooks.py (Frappe)
 
-Example default configuration:
+Example default:
 
 site_name: My Docs
 
@@ -98,11 +96,12 @@ Link to a Section
 [Jump to Usage](usage.md#basic-usage)
 
 
-Headers automatically generate anchors.
+(Headers auto-generate anchors.)
 
 7. Navigation (Very Important)
 
 By default, MkDocs orders pages alphabetically.
+
 You should explicitly define navigation.
 
 Example mkdocs.yml
@@ -136,7 +135,7 @@ Run again:
 mkdocs serve
 
 
-You now get:
+Now you have:
 
 Search
 
@@ -144,7 +143,7 @@ Responsive layout
 
 Better typography
 
-Optional dark mode
+Dark mode (optional)
 
 9. Internal Structure for a “Book”
 
@@ -160,7 +159,7 @@ docs/
 │   └── advanced.md
 
 
-Navigation configuration:
+Navigation:
 
 nav:
   - Home: index.md
@@ -173,25 +172,23 @@ nav:
 
 10. Markdown Features You’ll Use Often
 Code Blocks
+```python
 def hello():
     print("Hello MkDocs")
 
-Tables
-| Feature  | Supported |
-|----------|-----------|
-| Markdown | Yes       |
-| Search   | Yes       |
+
+### Tables
+
+```markdown
+| Feature | Supported |
+|-------|----------|
+| Markdown | Yes |
+| Search | Yes |
 
 Images
-
-Folder structure:
-
 docs/
 └── images/
     └── diagram.png
-
-
-Usage:
 
 ![Diagram](images/diagram.png)
 
@@ -223,14 +220,14 @@ This:
 
 Builds the site
 
-Pushes to the gh-pages branch
+Pushes to gh-pages branch
 
-Works instantly if GitHub Pages is enabled
+Works instantly if Pages is enabled
 
-13. How You’d Use MkDocs in Django and Frappe
+13. How You’d Use MkDocs in Django/Frappe
 Django
 
-Keep docs in the repository
+Keep docs in repo
 
 Build to /static/docs
 
@@ -240,17 +237,14 @@ Frappe
 
 Maintain docs per app
 
-Link the docs site from Desk or Website module
+Link docs site from Desk or Website module
 
 14. Common Developer Mistakes
 
-Not defining nav
-
-Using absolute links
-
-Mixing docs and source code
-
-Over-customizing too early
+❌ Not defining nav
+❌ Using absolute links
+❌ Mixing docs and source code
+❌ Over-customizing early
 
 15. Minimal “Best Practice” Starter Config
 site_name: Project Documentation
@@ -263,29 +257,3 @@ nav:
   - Guide:
       - Installation: installation.md
       - Usage: usage.md
-
-16. What to Learn Next (Roadmap)
-
-Material theme features (tabs, search, dark mode)
-
-Versioned documentation
-
-Auto-deploy with GitHub Actions
-
-PDF export using Pandoc
-
-API documentation integration
-
-Summary
-
-You now know:
-
-What MkDocs is
-
-How it works
-
-How to structure content
-
-How to navigate pages
-
-How to build and deploy documentation
